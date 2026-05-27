@@ -14,21 +14,17 @@ type UnidadeDetalhesConteudoProps = {
   id: string
 }
 
-export function UnidadeDetalhesConteudo({
-  id,
-}: UnidadeDetalhesConteudoProps) {
+export function UnidadeDetalhesConteudo({ id }: UnidadeDetalhesConteudoProps) {
   const [dialogAberto, setDialogAberto] = useState(false)
   const {
     data: unidade,
     error: erroUnidade,
     isLoading: carregandoUnidade,
   } = useObterUnidadePorIdQuery(id)
-  const {
-    data: comunicacoes = [],
-    isLoading: carregandoComunicacoes,
-  } = useListarComunicacoesPorUnidadeQuery(id, {
-    skip: !unidade,
-  })
+  const { data: comunicacoes = [], isLoading: carregandoComunicacoes } =
+    useListarComunicacoesPorUnidadeQuery(id, {
+      skip: !unidade,
+    })
 
   const mensagemErroUnidade =
     erroUnidade && "status" in erroUnidade
@@ -55,7 +51,6 @@ export function UnidadeDetalhesConteudo({
         <>
           <UnidadeInformacoes unidade={unidade} />
           <ComunicacaoList
-            nomeUnidade={unidade.nome}
             comunicacoes={comunicacoes}
             carregando={carregandoComunicacoes}
             quantidade={comunicacoes.length}

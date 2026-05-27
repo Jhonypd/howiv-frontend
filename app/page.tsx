@@ -1,19 +1,19 @@
-import { Button } from "@/components/ui/button"
+import { LayoutPublico } from "@/components/layout/LayoutPublico"
+import { UnidadeListagemIntroducao } from "@/components/unidades/UnidadeListagemIntroducao"
+import { UnidadeListagemConteudo } from "@/components/unidades/UnidadeListagemConteudo"
 
 export default function Page() {
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
-        </div>
-        <div className="font-mono text-xs text-muted-foreground">
-          (Press <kbd>d</kbd> to toggle dark mode)
-        </div>
-      </div>
-    </div>
+    <LayoutPublico
+      containerClassName="gap-10"
+      fundo={{
+        className: "h-152",
+        imagem:
+          "radial-gradient(circle at top left, rgba(16, 185, 129, 0.22), transparent 34%), radial-gradient(circle at top right, rgba(34, 197, 94, 0.12), transparent 28%), linear-gradient(180deg, rgba(236, 253, 245, 0.75), rgba(255, 255, 255, 0))",
+      }}
+    >
+      <UnidadeListagemIntroducao />
+      <UnidadeListagemConteudo />
+    </LayoutPublico>
   )
 }

@@ -5,8 +5,8 @@ import { useState } from "react"
 import { NovaComunicacaoDialog } from "@/components/comunicacoes/NovaComunicacaoDialog"
 import { ComunicacaoList } from "@/components/comunicacoes/ComunicacaoList"
 import { UnidadeInformacoes } from "@/components/unidades/UnidadeInformacoes"
+import { useListarComunicacoesPorUnidadeQuery } from "@/lib/api/comunicacoes-api"
 import {
-  useListarComunicacoesPorUnidadeQuery,
   useObterUnidadePorIdQuery,
 } from "@/lib/api/unidades-api"
 
@@ -21,16 +21,26 @@ export function UnidadeDetalhesConteudo({ id }: UnidadeDetalhesConteudoProps) {
     error: erroUnidade,
     isLoading: carregandoUnidade,
   } = useObterUnidadePorIdQuery(id)
-  const { data: comunicacoes = [], isLoading: carregandoComunicacoes } =
-    useListarComunicacoesPorUnidadeQuery(id, {
-      skip: !unidade,
-    })
+  const {
+    data: comunicacoes = [],
+    error: erroComunicacoes,
+    isLoading: carregandoComunicacoes,
+  } = useListarComunicacoesPorUnidadeQuery(id, {
+    skip: !unidade,
+  })
 
   const mensagemErroUnidade =
     erroUnidade && "status" in erroUnidade
       ? "Não foi possível carregar a unidade."
       : erroUnidade instanceof Error
         ? erroUnidade.message
+        : null
+
+  const mensagemErroComunicacoes =
+    erroComunicacoes && "status" in erroComunicacoes
+      ? "Não foi possível carregar as comunicações desta unidade."
+      : erroComunicacoes instanceof Error
+        ? erroComunicacoes.message
         : null
 
   return (
@@ -50,6 +60,11 @@ export function UnidadeDetalhesConteudo({ id }: UnidadeDetalhesConteudoProps) {
       {unidade ? (
         <>
           <UnidadeInformacoes unidade={unidade} />
+          {mensagemErroComunicacoes ? (
+            <div className="rounded-[2rem] border border-amber-200 bg-amber-50 p-6 text-center text-amber-900">
+              {mensagemErroComunicacoes}
+            </div>
+          ) : null}
           <ComunicacaoList
             comunicacoes={comunicacoes}
             carregando={carregandoComunicacoes}

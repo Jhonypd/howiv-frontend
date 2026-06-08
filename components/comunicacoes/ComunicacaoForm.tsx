@@ -1,5 +1,7 @@
 "use client"
 
+import type { FetchBaseQueryError } from "@reduxjs/toolkit/query"
+import type { SerializedError } from "@reduxjs/toolkit"
 import { useState, type ChangeEvent, type FormEvent } from "react"
 import { toast } from "sonner"
 
@@ -7,7 +9,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
-import { useCriarComunicacaoMutation } from "@/lib/api/unidades-api"
+import { useCriarComunicacaoMutation } from "@/lib/api/comunicacoes-api"
 
 type ComunicacaoFormProps = {
   unidadeId: string
@@ -26,6 +28,34 @@ const ESTADO_INICIAL: EstadoFormulario = {
   titulo: "",
   descricaoDetalhada: "",
   emailComunicante: "",
+}
+
+function obterMensagemErro(
+  erro: FetchBaseQueryError | SerializedError | Error | unknown
+) {
+  if (erro instanceof Error) {
+    return erro.message
+  }
+
+  if (erro && typeof erro === "object") {
+    if ("status" in erro) {
+      const data = (erro as FetchBaseQueryError).data
+
+      if (data && typeof data === "object" && "mensagem" in data) {
+        const mensagem = data.mensagem
+
+        if (typeof mensagem === "string" && mensagem.trim()) {
+          return mensagem
+        }
+      }
+    }
+
+    if ("message" in erro && typeof erro.message === "string") {
+      return erro.message
+    }
+  }
+
+  return "Não foi possível enviar a comunicação."
 }
 
 export function ComunicacaoForm({
@@ -80,11 +110,7 @@ export function ComunicacaoForm({
       toast.success("Comunicação criada com sucesso.")
       onSucesso()
     } catch (error) {
-      toast.error(
-        error instanceof Error
-          ? error.message
-          : "Não foi possível enviar a comunicação."
-      )
+      toast.error(obterMensagemErro(error))
     }
   }
 

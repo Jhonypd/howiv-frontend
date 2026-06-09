@@ -53,7 +53,7 @@ export function ComunicacaoCard({ comunicacao }: ComunicacaoCardProps) {
         <CardTitle className="text-xl text-foreground">
           {comunicacao.titulo}
         </CardTitle>
-        <CardDescription className="line-clamp-4 max-w-4xl leading-6 text-muted-foreground">
+        <CardDescription className="leading-6 text-muted-foreground">
           {comunicacao.descricaoResumida}
         </CardDescription>
       </CardHeader>

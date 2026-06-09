@@ -30,9 +30,9 @@ export function NovaComunicacaoDialog({
         onEscapeKeyDown={(event) => event.preventDefault()}
         onPointerDownOutside={(event) => event.preventDefault()}
         onInteractOutside={(event) => event.preventDefault()}
-        className="max-h-[90vh] overflow-y-auto rounded-[2rem] border-border/70 sm:max-w-3xl"
+        className="max-h-[90vh] overflow-y-auto rounded-2xl border-border/70 sm:max-w-3xl"
       >
-        <DialogHeader className="space-y-3">
+        <DialogHeader className="space-y-3 border-b-2">
           <Badge
             variant="outline"
             className="w-fit rounded-full border-emerald-200 bg-emerald-50 text-emerald-700"

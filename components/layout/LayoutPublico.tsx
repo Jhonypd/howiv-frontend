@@ -26,7 +26,7 @@ export function LayoutPublico({
       <Header />
       <main
         className={cn(
-          "mx-auto flex w-full max-w-7xl flex-col gap-8 px-6 py-24 lg:px-10",
+          "mx-auto flex w-full flex-col gap-8 px-6 py-24 sm:max-w-9/12 lg:px-10",
           containerClassName
         )}
       >

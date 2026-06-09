@@ -59,7 +59,7 @@ export function UnidadeCard({ unidade }: UnidadeCardProps) {
       </CardContent>
       <CardFooter className="mt-auto justify-between border-border/70 bg-emerald-50/60">
         <Button asChild className="rounded-full px-4">
-          <Link href={`/unidades/${String(unidade.id)}`}>
+          <Link href={`/unidades/${String(unidade.id)}`} prefetch={false}>
             Ver detalhes
             <ArrowRight className="size-4" />
           </Link>

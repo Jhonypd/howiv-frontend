@@ -1,7 +1,6 @@
 "use client"
 
-/* eslint-disable @next/next/no-img-element */
-
+import Image from "next/image"
 import Link from "next/link"
 import { ArrowLeft, CalendarDays, Mail, MapPin, Phone } from "lucide-react"
 
@@ -13,6 +12,9 @@ import type { MunicipioDto, UnidadeDetalheDto } from "@/types/unidade"
 type UnidadeInformacoesProps = {
   unidade: UnidadeDetalheDto
 }
+
+const IMAGEM_FALLBACK =
+  "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1600&q=80"
 
 function obterRotuloUnidade(nome: string) {
   const [primeira, segunda] = nome.split(" ")
@@ -44,6 +46,7 @@ function formatarMunicipios(municipios: MunicipioDto[]) {
 
 export function UnidadeInformacoes({ unidade }: UnidadeInformacoesProps) {
   const municipios = formatarMunicipios(unidade.municipios)
+  const imagem = unidade.imagem ?? IMAGEM_FALLBACK
 
   return (
     <section className="overflow-hidden rounded-[2rem] border border-border/70 bg-white shadow-[0_30px_90px_rgba(15,23,42,0.08)]">
@@ -61,11 +64,16 @@ export function UnidadeInformacoes({ unidade }: UnidadeInformacoesProps) {
           </Button>
         </div>
 
-        <img
-          src={unidade.imagem}
-          alt={unidade.nome}
-          className="h-90 w-full object-cover md:h-90"
-        />
+        <div className="relative h-90 w-full md:h-90">
+          <Image
+            src={imagem}
+            alt={unidade.nome}
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+          />
+        </div>
         <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/35 to-black/10" />
         <div className="absolute inset-x-0 bottom-0 p-6 text-white md:p-10">
           <Badge className="rounded-full bg-emerald-400 px-3 py-1 text-[13px] font-semibold text-emerald-950">

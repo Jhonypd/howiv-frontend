@@ -1,7 +1,6 @@
 "use client"
 
-/* eslint-disable @next/next/no-img-element */
-
+import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight, Building2, MapPinnedIcon } from "lucide-react"
 
@@ -21,14 +20,23 @@ type UnidadeCardProps = {
   unidade: UnidadeListagemItemDto
 }
 
+const IMAGEM_FALLBACK =
+  "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1600&q=80"
+
 export function UnidadeCard({ unidade }: UnidadeCardProps) {
+  const imagem = unidade.imagem ?? IMAGEM_FALLBACK
+
   return (
-    <Card className="group flex h-full flex-col overflow-hidden rounded-[1.75rem] border-border/70 bg-white/90 shadow-[0_20px_65px_rgba(15,23,42,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_28px_90px_rgba(16,185,129,0.14)]">
-      <img
-        src={unidade.imagem}
-        alt={unidade.nome}
-        className="h-52 w-full object-cover transition duration-500 group-hover:scale-[1.03]"
-      />
+    <Card className="group flex h-full flex-col overflow-hidden rounded-lg border-border/70 bg-white/90 shadow-[0_20px_65px_rgba(15,23,42,0.06)] transition-all duration-300 hover:shadow-[0_28px_90px_rgba(16,185,129,0.14)]">
+      <div className="relative h-52 w-full overflow-hidden">
+        <Image
+          src={imagem}
+          alt={unidade.nome}
+          fill
+          sizes="(min-width: 1280px) 25vw, (min-width: 768px) 50vw, 100vw"
+          className="object-cover transition duration-500 group-hover:scale-[1.03]"
+        />
+      </div>
       <CardHeader className="pb-4">
         <Badge
           variant="outline"
@@ -57,7 +65,7 @@ export function UnidadeCard({ unidade }: UnidadeCardProps) {
           </span>
         </div>
       </CardContent>
-      <CardFooter className="mt-auto justify-between border-border/70 bg-emerald-50/60">
+      <CardFooter className="mt-auto justify-center border-border/70 bg-emerald-50/60">
         <Button asChild className="rounded-full px-4">
           <Link href={`/unidades/${String(unidade.id)}`} prefetch={false}>
             Ver detalhes

@@ -25,6 +25,12 @@ export type UnidadeListagemResponseDto = {
   unidades: UnidadeListagemItemDto[]
 }
 
+export type FiltroListagemUnidadeDto = {
+  nome?: string
+  cidade?: string
+  estado?: string
+}
+
 export type UnidadeDetalheDto = {
   id: string
   nome: string

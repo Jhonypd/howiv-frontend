@@ -3,6 +3,7 @@
 import type { ApiResponse } from "@/types/api-response"
 
 import type {
+  FiltroListagemUnidadeDto,
   UnidadeDetalheDto,
   UnidadeDetalheResponseDto,
   UnidadeListagemItemDto,
@@ -45,10 +46,33 @@ function extrairUnidadeDetalhe(
   return resultado
 }
 
+function construtorQueryString(filtros?: FiltroListagemUnidadeDto | void) {
+  const searchParams = new URLSearchParams()
+
+  if (filtros?.nome?.trim()) {
+    searchParams.set("nome", filtros.nome.trim())
+  }
+
+  if (filtros?.cidade?.trim()) {
+    searchParams.set("cidade", filtros.cidade.trim())
+  }
+
+  if (filtros?.estado?.trim()) {
+    searchParams.set("estado", filtros.estado.trim())
+  }
+
+  const queryString = searchParams.toString()
+
+  return queryString ? `?${queryString}` : ""
+}
+
 export const unidadesApi = apiBase.injectEndpoints({
   endpoints: (builder) => ({
-    listarUnidades: builder.query<UnidadeListagemItemDto[], void>({
-      query: () => "/unidades/listar",
+    listarUnidades: builder.query<
+      UnidadeListagemItemDto[],
+      FiltroListagemUnidadeDto | void
+    >({
+      query: (filtros) => `/unidades/listar${construtorQueryString(filtros)}`,
       transformResponse: (response: ApiResponse<UnidadeListagemResponseDto>) =>
         extrairListaUnidades(response).map((unidade) => ({
           ...unidade,

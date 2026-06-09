@@ -25,9 +25,11 @@ export function ComunicacaoList({
           <h2 className="font-heading text-2xl font-semibold text-foreground">
             Comunicações
           </h2>
-          <Badge className="rounded-md bg-emerald-100 text-emerald-700">
-            {quantidade}
-          </Badge>
+          {quantidade > 0 && (
+            <Badge className="rounded-md bg-emerald-100 text-emerald-700">
+              {quantidade}
+            </Badge>
+          )}
         </div>
 
         <Button
@@ -53,7 +55,7 @@ export function ComunicacaoList({
 
         {!carregando && comunicacoes.length === 0 ? (
           <div className="rounded-[1.5rem] border border-dashed border-border/70 bg-white/70 p-8 text-center text-sm text-muted-foreground">
-            Nenhuma comunicação foi retornada para esta unidade.
+            Nenhuma comunicação foi encontrada para esta unidade.
           </div>
         ) : null}
       </div>

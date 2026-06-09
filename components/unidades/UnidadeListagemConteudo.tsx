@@ -1,5 +1,6 @@
 "use client"
 
+import { useState, type FormEvent } from "react"
 import { Search } from "lucide-react"
 
 import { Input } from "@/components/ui/input"
@@ -7,7 +8,19 @@ import { useListarUnidadesQuery } from "@/lib/api/unidades-api"
 import { UnidadeList } from "@/components/unidades/UnidadeList"
 
 export function UnidadeListagemConteudo() {
-  const { data: unidades = [], error, isLoading } = useListarUnidadesQuery()
+  const [busca, setBusca] = useState("")
+  const [nomeFiltro, setNomeFiltro] = useState("")
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    setNomeFiltro(busca.trim())
+  }
+
+  const {
+    data: unidades = [],
+    error,
+    isLoading,
+  } = useListarUnidadesQuery(nomeFiltro ? { nome: nomeFiltro } : undefined)
 
   const mensagemErro =
     error && "status" in error
@@ -27,15 +40,17 @@ export function UnidadeListagemConteudo() {
           </div>
 
           <div className="w-full md:max-w-md">
-            <div className="flex items-center gap-2 rounded-2xl border border-border/80 bg-muted/40 px-4 py-3">
-              <Search className="size-4 shrink-0 text-muted-foreground" />
-              <Input
-                readOnly
-                aria-disabled="true"
-                placeholder="Busca de unidades disponível em próxima etapa"
-                className="h-auto border-0 bg-transparent p-0 text-sm shadow-none focus-visible:ring-0"
-              />
-            </div>
+            <form onSubmit={handleSubmit}>
+              <div className="flex items-center gap-2 rounded-2xl border border-border/80 bg-muted/40 px-4 py-3">
+                <Search className="size-4 shrink-0 text-muted-foreground" />
+                <Input
+                  value={busca}
+                  onChange={(event) => setBusca(event.target.value)}
+                  placeholder="Digite o nome da unidade e pressione Enter"
+                  className="h-auto border-0 bg-transparent p-0 pl-2 text-lg font-semibold text-emerald-700 shadow-none focus-visible:ring-0"
+                />
+              </div>
+            </form>
           </div>
         </div>
 
